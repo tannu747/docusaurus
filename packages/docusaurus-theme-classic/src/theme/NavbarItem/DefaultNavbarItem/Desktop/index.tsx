@@ -7,6 +7,7 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
+import {ThemeClassNames} from '@docusaurus/theme-common';
 import NavbarNavLink from '@theme/NavbarItem/NavbarNavLink';
 import type {Props} from '@theme/NavbarItem/DefaultNavbarItem/Desktop';
 
@@ -18,7 +19,13 @@ export default function DefaultNavbarItemDesktop({
   const element = (
     <NavbarNavLink
       className={clsx(
-        isDropdownItem ? 'dropdown__link' : 'navbar__item navbar__link',
+        isDropdownItem
+          ? 'dropdown__link'
+          : [
+              ThemeClassNames.layout.navbar.item,
+              ThemeClassNames.layout.navbar.link,
+              'navbar__item navbar__link',
+            ],
         className,
       )}
       isDropdownLink={isDropdownItem}

@@ -11,6 +11,7 @@ import {
   isRegexpStringMatch,
   useCollapsible,
   Collapsible,
+  ThemeClassNames,
 } from '@docusaurus/theme-common';
 import {isSamePath, useLocalPathname} from '@docusaurus/theme-common/internal';
 import {translate} from '@docusaurus/Translate';
@@ -117,7 +118,7 @@ export default function DropdownNavbarItemMobile({
 
   return (
     <li
-      className={clsx('menu__list-item', {
+      className={clsx(ThemeClassNames.layout.navbar.item, 'menu__list-item', {
         'menu__list-item--collapsed': collapsed,
       })}>
       <div
@@ -127,6 +128,7 @@ export default function DropdownNavbarItemMobile({
         <NavbarNavLink
           role="button"
           className={clsx(
+            ThemeClassNames.layout.navbar.link,
             styles.dropdownNavbarItemMobile,
             'menu__link menu__link--sublist',
             className,

@@ -7,6 +7,7 @@
 
 import {useState, useRef, useEffect, type ReactNode} from 'react';
 import clsx from 'clsx';
+import {ThemeClassNames} from '@docusaurus/theme-common';
 import NavbarNavLink from '@theme/NavbarItem/NavbarNavLink';
 import NavbarItem from '@theme/NavbarItem';
 import type {Props} from '@theme/NavbarItem/DropdownNavbarItem/Desktop';
@@ -48,10 +49,16 @@ export default function DropdownNavbarItemDesktop({
   return (
     <div
       ref={dropdownRef}
-      className={clsx('navbar__item', 'dropdown', 'dropdown--hoverable', {
-        'dropdown--right': position === 'right',
-        'dropdown--show': showDropdown,
-      })}>
+      className={clsx(
+        ThemeClassNames.layout.navbar.item,
+        'navbar__item',
+        'dropdown',
+        'dropdown--hoverable',
+        {
+          'dropdown--right': position === 'right',
+          'dropdown--show': showDropdown,
+        },
+      )}>
       <NavbarNavLink
         aria-haspopup="true"
         aria-expanded={showDropdown}
@@ -60,7 +67,11 @@ export default function DropdownNavbarItemDesktop({
         // See https://github.com/meta/docusaurus/pull/6003
         // There's probably a better solution though...
         href={props.to ? undefined : '#'}
-        className={clsx('navbar__link', className)}
+        className={clsx(
+          ThemeClassNames.layout.navbar.link,
+          'navbar__link',
+          className,
+        )}
         {...props}
         onClick={props.to ? undefined : (e) => e.preventDefault()}
         onKeyDown={(e) => {

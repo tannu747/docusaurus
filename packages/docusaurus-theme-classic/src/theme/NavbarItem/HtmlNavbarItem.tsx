@@ -7,6 +7,7 @@
 
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
+import {ThemeClassNames} from '@docusaurus/theme-common';
 
 import type {Props} from '@theme/NavbarItem/HtmlNavbarItem';
 
@@ -16,10 +17,12 @@ export default function HtmlNavbarItem({
   mobile = false,
   isDropdownItem = false,
 }: Props): ReactNode {
-  const Comp = isDropdownItem ? 'li' : 'div';
+  const Comp = isDropdownItem || mobile ? 'li' : 'div';
   return (
     <Comp
       className={clsx(
+        !isDropdownItem && ThemeClassNames.layout.navbar.item,
+        ThemeClassNames.layout.navbar.htmlItem,
         {
           navbar__item: !mobile && !isDropdownItem,
           'menu__list-item': mobile,
